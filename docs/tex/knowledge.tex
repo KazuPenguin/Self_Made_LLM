@@ -1,0 +1,100 @@
+\documentclass[uplatex,dvipdfmx]{jsarticle}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{geometry}
+\usepackage{hyperref}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{graphicx}
+
+\geometry{margin=25mm}
+
+\title{ゼロから作るLLM：やさしい数学と理論 \\ \large ライブラリを使わずに学ぶディープラーニング}
+\author{Self-Made LLM Project}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\tableofcontents
+
+\section{はじめに}
+このドキュメントは、NumpyやPyTorchなどの便利なライブラリを使わずに、ゼロから大規模言語モデル（LLM）を作るために必要な知識をまとめたものです。
+数式が出てきますが、できるだけ直感的に理解できるように解説します。
+
+\section{線形代数（行列の計算）}
+コンピュータで計算を行うための基本です。
+
+\subsection{ベクトルと行列}
+\begin{itemize}
+    \item **ベクトル**: 数の並びです。Pythonではリスト `[1, 2, 3]` のように表現します。
+    \item **行列**: 数が縦横に並んだ表です。Pythonではリストのリスト `[[1, 2], [3, 4]]` のように表現します。
+\end{itemize}
+
+\subsection{行列の掛け算（内積）}
+ニューラルネットワークの計算の9割はこれです。
+行列 $\mathbf{A}$ と $\mathbf{B}$ を掛ける操作は、**「入力データの特徴を、重みを使って変換する」**という意味があります。
+
+式で書くと少し怖いですが：
+\begin{equation}
+    C_{ij} = \sum_{k} A_{ik} B_{kj}
+\end{equation}
+やっていることは、**「行と列のペアを掛け合わせて足す」**だけです。
+
+\section{微積分と自動微分（Autograd）}
+AIが学習するために必要な「羅針盤」です。
+
+\subsection{微分とは？}
+「ある値を少し変えたとき、結果がどれくらい変わるか？」を表すものです。
+AIの学習では、**「パラメータを少し増やしたら、誤差は増えるか減るか？」**を知るために使います。
+
+\subsection{連鎖律（チェーンルール）}
+ニューラルネットワークはたくさんの計算が積み重なっています。
+「最後の誤差」から「最初の入力」への影響を知るために、**「微分の掛け算」**をして遡っていきます。これを**バックプロパゲーション（誤差逆伝播法）**と呼びます。
+
+\section{ニューラルネットワークの部品}
+
+\subsection{全結合層（Linear Layer）}
+入力を重み行列で変換し、バイアス（ゲタ）を履かせる処理です。
+\begin{equation}
+    \mathbf{y} = \mathbf{x}\mathbf{W}^T + \mathbf{b}
+\end{equation}
+簡単に言うと、**「情報を混ぜ合わせて、新しい特徴を作る」**場所です。
+
+\subsection{活性化関数}
+計算結果に「メリハリ」をつけるための関数です。
+
+\subsubsection{ReLU（レル）}
+「マイナスなら0、プラスならそのまま」という単純な関数です。
+\begin{equation}
+    f(x) = \max(0, x)
+\end{equation}
+これがあるおかげで、AIは複雑な表現ができるようになります。
+
+\subsubsection{Softmax（ソフトマックス）}
+数字の列を**「確率」**（合計して100%になる形）に変換します。
+「次はどの単語が来る確率が高いか？」を計算するのに使います。
+
+\section{Transformer（トランスフォーマー）}
+現在の最強AIモデル（GPTなど）の心臓部です。
+
+\subsection{Self-Attention（自己注意機構）}
+文章の中の**「どの単語に注目すべきか」**を計算する仕組みです。
+例えば、「彼はリンゴを食べた」という文で、「食べた」という単語は「リンゴ」と強い関係があります。
+この関係性を計算するのがAttentionです。
+
+数式は有名ですが、意味は以下の通りです：
+\begin{equation}
+    \text{Attention}(Q, K, V) = \text{Softmax}\left(\frac{QK^T}{\sqrt{d_k}}\right)V
+\end{equation}
+\begin{enumerate}
+    \item $Q$ (Query): 知りたいこと（検索クエリ）
+    \item $K$ (Key): データの見出し
+    \item $V$ (Value): データの中身
+\end{enumerate}
+「クエリと見出しの類似度を計算し、それに基づいて情報を集める」という処理を行っています。
+
+\end{document}

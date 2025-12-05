@@ -1,0 +1,19 @@
+# Fdb version 4
+["dvipdf"] 0 "latex_out/knowledge.dvi" "latex_out/knowledge.pdf" "latex_out/knowledge" 0 -1
+  "latex_out/knowledge.dvi" 0 -1 0 "latex"
+  (generated)
+  "latex_out/knowledge.pdf"
+  (rewritten before read)
+["latex"] 1764865030.97362 "/Users/suenagakazuya/Documents/Self_Made_LLM/docs/tex/knowledge.tex" "latex_out/knowledge.dvi" "knowledge" 1764902017.26641 2
+  "/Users/suenagakazuya/Documents/Self_Made_LLM/docs/tex/knowledge.tex" 1764865030.6177 4442 a7aa701c9ef406b435dd279f510d4b0f ""
+  "/usr/local/texlive/2024/texmf-dist/tex/platex/jsclasses/jsarticle.cls" 1677186565 61387 1c16fa09f9aa344f6b7ed4a7e2c399b2 ""
+  "/usr/local/texlive/2024/texmf-dist/web2c/texmf.cnf" 1713064664 41983 7ec6bfd6bf34339a61f0f08f42298e60 ""
+  "/usr/local/texlive/2024/texmf-var/web2c/euptex/platex.fmt" 1715259299 8159881 de415ee8fb8976dac2822dbc86f13878 ""
+  "/usr/local/texlive/2024/texmf.cnf" 1710266656 577 e590dabc9e28c5b61546e15f63eebcdf ""
+  "knowledge.tex" 1764865030.6177 4442 a7aa701c9ef406b435dd279f510d4b0f ""
+  "latex_out/knowledge.aux" 1764865030.97318 32 3985256e7290058c681f74d7a3565a19 "latex"
+  (generated)
+  "latex_out/knowledge.aux"
+  "latex_out/knowledge.dvi"
+  "latex_out/knowledge.log"
+  (rewritten before read)
